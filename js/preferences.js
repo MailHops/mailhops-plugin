@@ -74,7 +74,16 @@ const MailHopPreferences = {
       document.getElementById("error_message").style.display = 'none';
     });
         
-    const data = await browser.storage.local.get();
+    const data = await browser.storage.local.get([
+        'api_key',
+        'owm_key',
+        'unit',
+        'theme',
+        'travel_time_junk',
+        'extrainfo',
+        'debug',
+        'countries',
+      ]);
     
     this.theme = data.theme || 'light';
     this.unit = data.unit || 'mi';

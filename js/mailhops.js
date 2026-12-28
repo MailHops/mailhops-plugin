@@ -50,7 +50,17 @@ class MailHops {
   async init(tabId, id, headers) {
     this.tabId = tabId;
     try {
-      var data = await browser.storage.local.get();
+      var data = await browser.storage.local.get([
+        'api_key',
+        'owm_key',
+        'lang',
+        'unit',
+        'theme',
+        'travel_time_junk',
+        'extrainfo',
+        'debug',
+        'countries',
+      ]);
       if (data.api_key) {
         this.options.api_key = data.api_key;
       }
