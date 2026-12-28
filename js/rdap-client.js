@@ -36,7 +36,21 @@ const RDAPClient = (() => {
         }
     }
 
-    function registryURL(domain) {
+    function registryURL(domain, bootstrap = null) {
+
+        if (bootstrap) {
+
+            const resolved = bootstrap.resolve(domain);
+
+            if (!resolved || !resolved.urls.length)
+                throw new RDAPError(
+                    "UNSUPPORTED_TLD",
+                    "No HTTPS RDAP service for " + domain
+                );
+
+            return resolved.urls[0];
+        }
+
         const tld = domain.split(".").pop();
 
         if (!Object.hasOwn(REGISTRIES, tld))
@@ -191,14 +205,14 @@ const RDAPClient = (() => {
         // only registered domains under com, fr, app.
         // Subdomain resolution will be added separately.
 
-        if (domain.split(".").length !== 2)
+        if (!options.bootstrap && domain.split(".").length !== 2)
             throw new RDAPError(
                 "DOMAIN_RESOLUTION_REQUIRED",
                 "Registered domain required"
             );
 
         const registry = await query(
-            registryURL(domain), domain, options
+            registryURL(domain, options.bootstrap), domain, options
         );
 
         const result = {
