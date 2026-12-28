@@ -5,7 +5,22 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const RDAP = require("../js/rdap.js");
-const Client = require("../js/rdap-client.js");
+const RealClient = require("../js/rdap-client.js");
+
+const {
+    Scheduler
+} = require("../js/rdap-scheduler.js");
+
+const Client = {
+    ...RealClient,
+
+    lookup(domain, options = {}) {
+        return RealClient.lookup(domain, {
+            ...options,
+            scheduler: new Scheduler()
+        });
+    }
+};
 
 const FIXTURES = path.join(
     __dirname, "fixtures", "rdap"

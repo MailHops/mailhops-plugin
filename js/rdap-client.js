@@ -6,6 +6,16 @@ const RDAPClient = (() => {
                    module.exports
         ? require("./rdap.js") : RDAP;
 
+    const schedulerModule =
+        typeof module !== "undefined" && module.exports
+            ? require("./rdap-scheduler.js")
+            : RDAPScheduler;
+
+    const defaultScheduler =
+        new schedulerModule.Scheduler();
+
+    const DEFAULT_TIMEOUT_MS = 5000;
+
     const REGISTRIES = Object.freeze({
         com: "https://rdap.verisign.com/com/v1/domain/",
         fr:  "https://rdap.nic.fr/domain/",
@@ -27,12 +37,47 @@ const RDAPClient = (() => {
             "/domain/"
     });
 
+    function parseRetryAfter(value, now = Date.now()) {
+
+        if (typeof value !== "string")
+            return null;
+
+        value = value.trim();
+
+        if (!value)
+            return null;
+
+        if (/^[0-9]+$/.test(value)) {
+
+            const seconds = Number(value);
+
+            if (!Number.isSafeInteger(seconds) ||
+                seconds > Number.MAX_SAFE_INTEGER / 1000)
+                return null;
+
+            return seconds * 1000;
+        }
+
+        // Accept the standard HTTP date format.
+        if (!/^[A-Za-z]{3}, /.test(value))
+            return null;
+
+        const date = Date.parse(value);
+
+        if (!Number.isFinite(date))
+            return null;
+
+        return Math.max(0, date - now);
+    }
+
     class RDAPError extends Error {
-        constructor(code, message, status = null) {
+        constructor(code, message, status = null,
+                    retryAfterMs = null) {
             super(message);
             this.name = "RDAPError";
             this.code = code;
             this.status = status;
+            this.retryAfterMs = retryAfterMs;
         }
     }
 
@@ -91,9 +136,95 @@ const RDAPClient = (() => {
         }
     }
 
+    const MAX_RESPONSE_BYTES = 128 * 1024;
+
+    async function readBody(response, controller) {
+
+        const length = response.headers?.get(
+            "Content-Length"
+        );
+
+        if (length !== null &&
+            length !== undefined &&
+            Number(length) > MAX_RESPONSE_BYTES) {
+
+            controller.abort();
+
+            throw new RDAPError(
+                "RESPONSE_TOO_LARGE",
+                "RDAP Content-Length exceeds limit"
+            );
+        }
+
+        // Compatibility with existing test doubles.
+        if (!response.body?.getReader) {
+
+            const text = await response.text();
+
+            if (new TextEncoder().encode(text).length >
+                MAX_RESPONSE_BYTES)
+                throw new RDAPError(
+                    "RESPONSE_TOO_LARGE",
+                    "RDAP response too large"
+                );
+
+            return text;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        let total = 0;
+        let text = "";
+
+        try {
+            while (true) {
+
+                const { done, value } =
+                    await reader.read();
+
+                if (done)
+                    break;
+
+                total += value.byteLength;
+
+                if (total > MAX_RESPONSE_BYTES) {
+
+                    controller.abort();
+
+                    throw new RDAPError(
+                        "RESPONSE_TOO_LARGE",
+                        "RDAP response exceeds byte limit"
+                    );
+                }
+
+                text += decoder.decode(
+                    value, { stream: true }
+                );
+            }
+
+            return text + decoder.decode();
+
+        } finally {
+            reader.releaseLock();
+        }
+    }
+
     async function request(url, options = {}) {
+
+        const scheduler =
+            options.scheduler || defaultScheduler;
+
+        return scheduler.run(
+            url,
+            () => requestDirect(url, options)
+        );
+    }
+
+    async function requestDirect(url, options = {}) {
         const fetchFn = options.fetchFn || fetch;
-        const timeout = options.timeout ?? 15000;
+        const timeout =
+            options.timeout ?? DEFAULT_TIMEOUT_MS;
 
         let response;
         let body;
@@ -131,12 +262,19 @@ const RDAPClient = (() => {
                 else if (status >= 500)
                     code = "SERVER_ERROR";
 
+                const retryAfterMs = parseRetryAfter(
+                    response.headers?.get("Retry-After")
+                );
+
+                controller.abort();
+
                 throw new RDAPError(
-                    code, "HTTP " + status, status
+                    code, "HTTP " + status,
+                    status, retryAfterMs
                 );
             }
 
-            body = await response.text();
+            body = await readBody(response, controller);
 
         } catch (e) {
             if (e instanceof RDAPError)
@@ -154,12 +292,6 @@ const RDAPClient = (() => {
         } finally {
             clearTimeout(timer);
         }
-
-        if (body.length > 2000000)
-            throw new RDAPError(
-                "RESPONSE_TOO_LARGE",
-                "RDAP response too large"
-            );
 
         try {
             return JSON.parse(body);
@@ -268,6 +400,9 @@ const RDAPClient = (() => {
     }
 
     return {
+        MAX_RESPONSE_BYTES,
+        DEFAULT_TIMEOUT_MS,
+        parseRetryAfter,
         RDAPError,
         registryURL,
         allowedRegistrarURL,
