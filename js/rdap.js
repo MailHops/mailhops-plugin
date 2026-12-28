@@ -81,11 +81,20 @@ const RDAP = (() => {
     }
 
     function isHidden(value) {
-        if (!value)
+        if (typeof value !== "string" || !value.trim())
+            return true;
+
+        const normalized = value.normalize("NFC")
+            .trim()
+            .replace(/\s+/gu, " ")
+            .toLowerCase();
+
+        if (normalized === "anonymous" ||
+            normalized === "ano nymous")
             return true;
 
         return /^(redacted\b|not disclosed\b|data protected\b|withheld\b|not available$|n\/a$|unknown$)/i
-            .test(value);
+            .test(normalized);
     }
 
     function isPrivacyService(value) {
@@ -94,6 +103,40 @@ const RDAP = (() => {
 
         return /privacy service|super privacy|domains by proxy|contact privacy|whois privacy|identity protect|privacy protection|withheld for privacy|private registration/i
             .test(value);
+    }
+
+    function normalizeOwner(owner) {
+
+        if (!owner || typeof owner !== "object")
+            return {
+                name: null,
+                status: "unknown",
+                privacyService: null
+            };
+
+        if (owner.status === "identified") {
+
+            if (isPrivacyService(owner.name))
+                return {
+                    name: null,
+                    status: "privacy",
+                    privacyService: owner.name
+                };
+
+            if (isHidden(owner.name))
+                return {
+                    name: null,
+                    status: "hidden",
+                    privacyService: null
+                };
+
+            return { ...owner };
+        }
+
+        return {
+            ...owner,
+            name: null
+        };
     }
 
     function getOwner(data) {
@@ -305,7 +348,7 @@ const RDAP = (() => {
             reasons.push(reason);
         }
 
-        if (info.owner.status !== "identified")
+        if (normalizeOwner(info.owner).status !== "identified")
             raise("red", "OWNER_NOT_IDENTIFIED");
 
         if (age === null)
@@ -339,6 +382,7 @@ const RDAP = (() => {
         normalizeDomain,
         getEvent,
         getOwner,
+        normalizeOwner,
         getRegistrarURL,
         parse,
         merge,

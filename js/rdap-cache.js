@@ -26,7 +26,9 @@ const RDAPCache = (() => {
             return result.registrarError === "RATE_LIMIT"
                 ? TTL.rateLimit : TTL.incomplete;
 
-        if (result.info.owner.status !== "identified")
+        if (parser.normalizeOwner(
+            result.info.owner
+        ).status !== "identified")
             return TTL.hidden;
 
         const risk = parser.assess(result.info, now);
@@ -76,16 +78,22 @@ const RDAPCache = (() => {
             });
         }
 
-        if (normalized(previous.owner.name) !==
-            normalized(current.owner.name) ||
-            previous.owner.status !== current.owner.status) {
+        const previousOwner =
+            parser.normalizeOwner(previous.owner);
+
+        const currentOwner =
+            parser.normalizeOwner(current.owner);
+
+        if (normalized(previousOwner.name) !==
+            normalized(currentOwner.name) ||
+            previousOwner.status !== currentOwner.status) {
 
             compare("owner", {
-                name: previous.owner.name,
-                status: previous.owner.status
+                name: previousOwner.name,
+                status: previousOwner.status
             }, {
-                name: current.owner.name,
-                status: current.owner.status
+                name: currentOwner.name,
+                status: currentOwner.status
             }, "red");
         }
 

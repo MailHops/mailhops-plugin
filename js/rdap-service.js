@@ -145,7 +145,14 @@ const RDAPService = (() => {
                     stale,
                     expiresAt: entry.expiresAt,
                     error: entry.error,
-                    lastKnown: entry.lastComplete?.info || null,
+                    lastKnown: entry.lastComplete?.info
+                        ? {
+                            ...entry.lastComplete.info,
+                            owner: parser.normalizeOwner(
+                                entry.lastComplete.info.owner
+                            )
+                        }
+                        : null,
                     lastChecked: entry.lastChecked,
                     risk: {
                         level: notFound ? "red" : "gray",
@@ -154,47 +161,19 @@ const RDAPService = (() => {
                 };
             }
 
-            const info = entry.result.info;
+            const info = {
+                ...entry.result.info,
+                owner: parser.normalizeOwner(
+                    entry.result.info.owner
+                )
+            };
 
             const risk = parser.assess(
                 info, this.clock()
             );
 
-            if (!entry.result.complete) {
-
-                if (info.owner.status === "unknown") {
-
-                    risk.reasons = risk.reasons.filter(
-                        reason =>
-                            reason !== "OWNER_NOT_IDENTIFIED"
-                    );
-
-                    risk.level = "green";
-
-                    if (risk.ageDays === null)
-                        raise(risk, "red", "CREATION_UNKNOWN");
-                    else if (risk.ageDays < 30)
-                        raise(risk, "red", "DOMAIN_UNDER_30_DAYS");
-                    else if (risk.ageDays < 90)
-                        raise(risk, "orange", "DOMAIN_UNDER_90_DAYS");
-                    else if (risk.ageDays < 365)
-                        raise(risk, "yellow", "DOMAIN_UNDER_ONE_YEAR");
-
-                    if (risk.reasons.includes("RECENT_CHANGE"))
-                        raise(risk, "yellow", "RECENT_CHANGE");
-
-                    if (risk.reasons.includes("RECENT_TRANSFER"))
-                        raise(risk, "orange", "RECENT_TRANSFER");
-
-                    if (risk.reasons.includes(
-                        "REGISTRATION_GRACE_PERIOD"
-                    ))
-                        raise(risk, "red",
-                            "REGISTRATION_GRACE_PERIOD");
-                }
-
+            if (!entry.result.complete)
                 raise(risk, "orange", "LOOKUP_INCOMPLETE");
-            }
 
             if (resolution.privateSuffix)
                 raise(
