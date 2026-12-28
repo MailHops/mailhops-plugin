@@ -5,7 +5,32 @@ const tabId = parseInt(urlParams.get("tabId"), 10);
 var port = browser.runtime.connect({ name: "MailHops" });
 port.postMessage({ command: "details", tabId });
 
+let rdapMessageId = null;
+
 port.onMessage.addListener(function (msg) {
+
+  if (msg.cmd === "rdap") {
+
+    if (msg.messageId === rdapMessageId)
+      renderRDAP(msg.rdap, msg.invalidated);
+
+    return;
+  }
+
+  if (msg.cmd === "unavailable") {
+
+    renderRDAP(null, true);
+
+    return;
+  }
+
+  if (msg.cmd !== "details")
+    return;
+
+  rdapMessageId = msg.message.id;
+
+  renderRDAP(msg.rdap);
+
   updateContent(msg);
   document.getElementById("mh-map-button").addEventListener("click", function () {
     // rebuild map url if it's not there
@@ -185,4 +210,163 @@ function updateContent(msg, noauth) {
     if(!noauth)
       updateContent(msg, true);
   }
+}
+
+
+function renderRDAP(result, invalidated = false) {
+
+    const panel = document.getElementById("mh-rdap");
+
+    function put(id, value) {
+
+        document.getElementById(id).textContent =
+            value || "";
+    }
+
+    function date(value) {
+
+        if (value === null || value === undefined)
+            return "Unknown";
+
+        const d = new Date(value);
+
+        return Number.isFinite(d.getTime())
+            ? d.toLocaleDateString()
+            : "Unknown";
+    }
+
+    for (const id of [
+        "rdap-domain",
+        "rdap-owner",
+        "rdap-created",
+        "rdap-registrar",
+        "rdap-checked",
+        "rdap-reasons"
+    ])
+        put(id, "");
+
+    panel.dataset.level = "gray";
+
+    if (invalidated) {
+
+        put("rdap-status", "Message changed. Reopen details.");
+
+        return;
+    }
+
+    if (!result || result.status === "pending") {
+
+        put("rdap-status", "Analysis pending...");
+
+        return;
+    }
+
+    const level = result.risk?.level || "gray";
+
+    const labels = {
+        green: "No adverse RDAP signal detected",
+        yellow: "Caution",
+        orange: "Elevated risk or incomplete information",
+        red: "Critical RDAP signals",
+        gray: "Verification unavailable"
+    };
+
+    panel.dataset.level =
+        result.stale && level !== "red"
+            ? "yellow"
+            : level;
+
+    let status = labels[level] || labels.gray;
+
+    if (result.stale)
+        status = "Cached result - refreshing";
+
+    if (result.status === "error")
+        status = "RDAP lookup failed";
+
+    put("rdap-status", status);
+
+    const info = result.info || result.lastKnown;
+
+    const domain =
+        result.resolution?.rdapDomain ||
+        result.hostname;
+
+    if (domain)
+        put("rdap-domain", "Domain: " + domain);
+
+    if (info) {
+
+        const owner = info.owner || {};
+
+        const ownerLabels = {
+            privacy: "Hidden by privacy service",
+            hidden: "Redacted",
+            unknown: "Not identified"
+        };
+
+        put(
+            "rdap-owner",
+            "Owner: " +
+            (owner.name ||
+             ownerLabels[owner.status] ||
+             "Unknown")
+        );
+
+        const age = result.risk?.ageDays;
+
+        put(
+            "rdap-created",
+            "Created: " + date(info.created) +
+            (Number.isFinite(age)
+                ? " (" + age + " days)"
+                : "")
+        );
+
+        put(
+            "rdap-registrar",
+            "Registrar: " +
+            (info.registrar || "Unknown")
+        );
+
+        if (!result.info)
+            put(
+                "rdap-status",
+                status + " - last known information"
+            );
+    }
+
+    if (result.lastChecked !== null &&
+        result.lastChecked !== undefined)
+        put(
+            "rdap-checked",
+            "Last checked: " + date(result.lastChecked)
+        );
+
+    const reasons = {
+        OWNER_NOT_IDENTIFIED: "Owner not identified",
+        CREATION_UNKNOWN: "Creation date unknown",
+        DOMAIN_UNDER_30_DAYS: "Domain less than 30 days old",
+        DOMAIN_UNDER_90_DAYS: "Domain less than 90 days old",
+        DOMAIN_UNDER_ONE_YEAR: "Domain less than one year old",
+        RECENT_CHANGE: "Recent registration data change",
+        RECENT_TRANSFER: "Recent domain transfer",
+        REGISTRATION_GRACE_PERIOD: "Registration grace period",
+        LOOKUP_INCOMPLETE: "Incomplete RDAP response",
+        SHARED_HOSTING_DOMAIN: "Shared hosting domain",
+        DOMAIN_UNRESOLVED: "Domain cannot be resolved",
+        SENDER_UNRESOLVED: "Sender cannot be resolved",
+        ANALYSIS_FAILED: "Analysis failed",
+        NOT_FOUND: "Domain not found"
+    };
+
+    put(
+        "rdap-reasons",
+        (result.risk?.reasons || [])
+            .map(reason =>
+                reasons[reason] ||
+                reason.replace(/_/g, " ")
+            )
+            .join("\n")
+    );
 }

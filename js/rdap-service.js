@@ -69,6 +69,16 @@ const RDAPService = (() => {
 
         async analyze(hostname) {
 
+            return this.inspect(hostname, false);
+        }
+
+        async peek(hostname) {
+
+            return this.inspect(hostname, true);
+        }
+
+        async inspect(hostname, cacheOnly) {
+
             const resolution = this.psl.analyze(hostname);
 
             if (!resolution ||
@@ -86,10 +96,41 @@ const RDAPService = (() => {
                 };
             }
 
-            const entry = await this.cache.lookup(
-                resolution.rdapDomain,
-                this.lookupFn
-            );
+            let entry;
+
+            if (cacheOnly) {
+
+                entry = await this.cache.get(
+                    resolution.rdapDomain
+                );
+
+                if (!entry)
+                    return {
+                        hostname: resolution.hostname,
+                        resolution,
+                        status: "pending",
+                        source: "cache",
+                        risk: {
+                            level: "gray",
+                            reasons: ["CACHE_MISS"]
+                        }
+                    };
+
+                entry = {
+                    ...entry,
+                    source: "cache"
+                };
+
+            } else {
+
+                entry = await this.cache.lookup(
+                    resolution.rdapDomain,
+                    this.lookupFn
+                );
+            }
+
+            const stale =
+                this.clock() >= entry.expiresAt;
 
             if (entry.error) {
 
@@ -101,6 +142,8 @@ const RDAPService = (() => {
                     resolution,
                     status: "error",
                     source: entry.source,
+                    stale,
+                    expiresAt: entry.expiresAt,
                     error: entry.error,
                     lastKnown: entry.lastComplete?.info || null,
                     lastChecked: entry.lastChecked,
@@ -182,6 +225,7 @@ const RDAPService = (() => {
                 status: entry.result.complete
                     ? "ok" : "incomplete",
                 source: entry.source,
+                stale,
                 info,
                 risk,
                 firstSeen: entry.firstSeen,

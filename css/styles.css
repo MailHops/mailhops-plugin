@@ -5,3 +5,49 @@
 #mh-body.inverted {
   background-color: #121212;
 }
+
+/* RDAP sender domain information */
+
+.rdap-panel {
+    border: 1px solid #64748b;
+    border-left-width: 5px;
+    border-radius: 5px;
+    padding: 9px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rdap-panel[data-level="green"] {
+    border-left-color: #15803d;
+}
+
+.rdap-panel[data-level="yellow"] {
+    border-left-color: #ca8a04;
+}
+
+.rdap-panel[data-level="orange"] {
+    border-left-color: #ea580c;
+}
+
+.rdap-panel[data-level="red"] {
+    border-left-color: #dc2626;
+}
+
+.rdap-heading,
+#rdap-status,
+#rdap-domain {
+    font-weight: bold;
+}
+
+#rdap-reasons {
+    white-space: pre-line;
+    margin-top: 5px;
+}
+
+.rdap-note {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 7px;
+}
