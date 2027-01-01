@@ -1,5 +1,33 @@
 # Change Log
 
+## Unreleased
+
+### Added
+
+- RDAP sender domain registration analysis.
+- Domain owner, creation date, age and registrar information.
+- Domain risk assessment with explanatory reasons.
+- Locally observed registration and ownership changes.
+- Persistent RDAP cache with bounded retention.
+- Structured SPF, DKIM and DMARC result presentation.
+- Combined RDAP and authentication risk indicators.
+- Automated regression and security tests.
+
+### Security
+
+- HTTPS RDAP requests with validated endpoints.
+- Bounded network responses and request scheduling.
+- Safe rendering of untrusted message and network data.
+- Validation of externally opened URLs.
+- Locally bundled message view styles.
+- No blanket host permissions for RDAP providers.
+
+### Fixed
+
+- Message selection and asynchronous update handling.
+- Legacy route cache concurrency and reload handling.
+- Network failure and timeout handling.
+
 ## 4.4.0 - 2023-04-07
 
 - Refactored by @jobisoft to removed experimental framework and updated to work with TB 112.*

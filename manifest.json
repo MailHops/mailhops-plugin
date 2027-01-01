@@ -1,41 +1,63 @@
 {
-  "manifest_version": 2,
-  "name": "__MSG_appName__",
-  "description": "__MSG_appDesc__",
-  "version": "4.5.0",
-  "author": "Hopsware LLC",
-  "developer": {
-    "name": "Andrew Van Tassel",
-    "url": "https://www.mailhops.com"
-  },
-  "applications": {
-    "gecko": {
-      "id": "thunderbird@mailhops.com",
-      "strict_min_version": "122.0"
+    "manifest_version": 2,
+    "name": "__MSG_appName__",
+    "description": "__MSG_appDesc__",
+    "version": "4.5.0",
+    "author": "Hopsware LLC",
+    "developer": {
+        "name": "Andrew Van Tassel",
+        "url": "https://www.mailhops.com"
+    },
+    "applications": {
+        "gecko": {
+            "id": "thunderbird@mailhops.com",
+            "strict_min_version": "122.0"
+        }
+    },
+    "default_locale": "en",
+    "icons": {
+        "32": "images/mailhops32.png"
+    },
+    "options_ui": {
+        "page": "content/preferences.html",
+        "open_in_tab": true
+    },
+    "permissions": [
+        "accountsRead",
+        "messagesRead",
+        "messagesUpdate",
+        "storage",
+        "https://api.mailhops.com/*"
+    ],
+    "message_display_action": {},
+    "background": {
+        "scripts": [
+            "js/utils.js",
+            "js/mailhops-legacy-cache.js",
+            "js/mail-auth-presentation.js",
+            "js/mailhops.js",
+            "js/preferences.js",
+            "js/rdap.js",
+            "js/rdap-domain.js",
+            "js/rdap-bootstrap.js",
+            "js/rdap-scheduler.js",
+            "js/rdap-client.js",
+            "js/rdap-cache.js",
+            "js/rdap-storage.js",
+            "js/rdap-retention.js",
+            "js/rdap-service.js",
+            "js/rdap-thunderbird.js",
+            "js/mail-auth.js",
+            "js/mail-rspamd.js",
+            "js/mail-auth-trust.js",
+            "js/mail-auth-identities.js",
+            "js/mail-auth-alignment.js",
+            "js/mail-auth-analysis.js",
+            "js/mail-auth-contradictions.js",
+            "js/mail-risk.js",
+            "js/mail-auth-thunderbird.js",
+            "js/rdap-display.js",
+            "js/bootstrap.js"
+        ]
     }
-  },
-  "default_locale": "en",
-  "icons": {
-    "32": "images/mailhops32.png"
-  },
-  "options_ui": {
-    "page": "content/preferences.html",
-    "open_in_tab": true
-  },
-  "permissions": [
-    "accountsRead",
-    "messagesRead",
-    "messagesUpdate",
-    "storage"
-  ],
-  "message_display_action": {
-  },
-  "background": {
-    "scripts": [
-      "js/utils.js", 
-      "js/mailhops.js", 
-      "js/preferences.js", 
-      "js/bootstrap.js"
-    ]
-  }
 }

@@ -1,0 +1,2523 @@
+[
+  {
+    "name": "01-empty",
+    "headers": {},
+    "analysis": {
+      "potential": 0,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "absent",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [],
+      "pslCalls": 0,
+      "resolutionHits": 0,
+      "cacheEntries": 0
+    }
+  },
+  {
+    "name": "02-spf-explains-dmarc",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "03-dkim-explains-dmarc",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=pass header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "04-both-fail-dmarc-pass",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "05-both-pass-dmarc-fail",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org; dkim=pass header.d=example.org header.s=mail; dmarc=fail header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "fail",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "06-all-fail",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=fail header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "fail",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "07-spf-only",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 2,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 1,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "08-dmarc-only",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 1,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 1,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "09-organizational-dkim",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=pass header.d=mail.example.org; dmarc=fail header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "mail.example.org",
+          "selector": null,
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "organizational",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "mail.example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "fail",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 2,
+      "resolutionHits": 4,
+      "cacheEntries": 2
+    }
+  },
+  {
+    "name": "10-unaligned-dkim",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=pass header.d=example.net; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.net",
+          "selector": null,
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "mismatch",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.net",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.net",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 2,
+      "resolutionHits": 4,
+      "cacheEntries": 2
+    }
+  },
+  {
+    "name": "11-multiple-dkim-selectors",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dkim=pass header.d=example.org header.s=mail; dkim=fail header.d=example.org header.s=other; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 3,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "other",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "12-same-dkim-selector",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dkim=pass header.d=example.org header.s=mail; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 3,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "13-conflicting-spf",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org; spf=fail smtp.mailfrom=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 1,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 3,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "14-distinct-spf-identities",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; spf=pass smtp.helo=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 6,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.helo",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 1,
+          "nullReversePath": null,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 3,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 7,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "15-null-reverse-path",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=\"<>\" smtp.helo=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": null,
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": true,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.helo",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": true,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 6,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "16-dual-spf-identities",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.net smtp.helo=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.net",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "mismatch",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.net",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.net",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.helo",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 2,
+      "resolutionHits": 6,
+      "cacheEntries": 2
+    }
+  },
+  {
+    "name": "17-spf-temperror",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=temperror smtp.mailfrom=example.org; dkim=fail header.d=example.org header.s=mail; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "temperror",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "18-conflicting-dmarc",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=example.org; dmarc=fail header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 2,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "fail",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 3,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "19-dmarc-from-mismatch",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=example.net"
+      ]
+    },
+    "analysis": {
+      "potential": 1,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.net",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "mismatch",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.net",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.net",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 2,
+      "resolutionHits": 0,
+      "cacheEntries": 2
+    }
+  },
+  {
+    "name": "20-dmarc-from-subdomain",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=mail.example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 1,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "mail.example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "organizational",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "mail.example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 2,
+      "resolutionHits": 0,
+      "cacheEntries": 2
+    }
+  },
+  {
+    "name": "21-rspamd-policy-reject-pass",
+    "headers": {
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_SPF_ALLOW(0.00)[]; R_DKIM_REJECT(0.00)[example.org:s=mail]; DMARC_POLICY_ALLOW(0.00)[example.org,reject]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 3,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "absent",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "rspamd",
+          "method": "spf",
+          "result": "pass",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "symbol": "R_SPF_ALLOW",
+          "symbolIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "symbol": "R_DKIM_REJECT",
+          "symbolIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "symbol": "DMARC_POLICY_ALLOW",
+          "symbolIndex": 2,
+          "policyDomain": "example.org",
+          "policy": "reject",
+          "metadataStatus": "valid",
+          "policyRelation": "exact",
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 5,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "22-rspamd-spf-no-identity",
+    "headers": {
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_SPF_ALLOW(0.00)[]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 1,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "absent",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "rspamd",
+          "method": "spf",
+          "result": "pass",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "symbol": "R_SPF_ALLOW",
+          "symbolIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 0,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "23-cross-source-spf",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org"
+      ],
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_SPF_FAIL(0.00)[]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 3,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "spf",
+          "result": "fail",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "symbol": "R_SPF_FAIL",
+          "symbolIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 2,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "24-cross-source-dkim",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dkim=pass header.d=example.org header.s=mail"
+      ],
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_DKIM_REJECT(0.00)[example.org:s=mail]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 2,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "dkim",
+          "result": "fail",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "symbol": "R_DKIM_REJECT",
+          "symbolIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 3,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "25-cross-source-dmarc",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=example.org"
+      ],
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; DMARC_POLICY_REJECT(0.00)[example.org,reject]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 2,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "dmarc",
+          "result": "reject",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "symbol": "DMARC_POLICY_REJECT",
+          "symbolIndex": 0,
+          "policyDomain": "example.org",
+          "policy": "reject",
+          "metadataStatus": "valid",
+          "policyRelation": "exact",
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 4,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "26-separate-auth-headers",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=pass smtp.mailfrom=example.org",
+        "other.example.org; spf=fail smtp.mailfrom=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "conflict",
+          "trusted": false,
+          "reasons": [
+            "MULTIPLE_RESULT_HEADERS"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "pass",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 1,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 3,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "27-partial-analysis",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dkim=pass header.d=example.org header.s=mail",
+        ";;;"
+      ]
+    },
+    "analysis": {
+      "potential": 1,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "conflict",
+          "trusted": false,
+          "reasons": [
+            "MULTIPLE_RESULT_HEADERS"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "partial",
+        "rspamd": "absent"
+      },
+      "status": "incomplete",
+      "reason": "PARSER_INCOMPLETE",
+      "complete": false,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 1,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "28-budget-limit",
+    "headers": {
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]; R_DKIM_ALLOW(0.00)[example.org:s=mail]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 257,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "absent",
+        "rspamd": "ok"
+      },
+      "status": "limit",
+      "reason": "OBSERVATION_BUDGET_EXCEEDED",
+      "complete": false,
+      "observations": [],
+      "pslCalls": 0,
+      "resolutionHits": 0,
+      "cacheEntries": 0
+    }
+  },
+  {
+    "name": "29-unknown-dkim-identity",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; spf=fail smtp.mailfrom=example.org; dkim=pass; dmarc=pass header.from=example.org"
+      ]
+    },
+    "analysis": {
+      "potential": 4,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "absent",
+          "trusted": false,
+          "reasons": [
+            "HEADER_ABSENT"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "absent"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "spf",
+          "result": "fail",
+          "identityType": "smtp.mailfrom",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "nullReversePath": false,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": null,
+          "domain": null,
+          "selector": null,
+          "resultIndex": 1,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "unknown",
+            "fromDomain": "example.org",
+            "authenticatedDomain": null,
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": null,
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 2,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 4,
+      "cacheEntries": 1
+    }
+  },
+  {
+    "name": "30-cross-source-no-merging",
+    "headers": {
+      "authentication-results": [
+        "mx.example.org; dmarc=pass header.from=example.org"
+      ],
+      "x-spamd-result": [
+        "default: False [0.00 / 15.00]; R_DKIM_ALLOW(0.00)[example.org:s=mail]"
+      ],
+      "x-rspamd-server": [
+        "mx"
+      ]
+    },
+    "analysis": {
+      "potential": 2,
+      "budget": 256,
+      "trust": {
+        "authenticationResults": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "AUTHSERV_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        },
+        "rspamd": {
+          "status": "unverified",
+          "trusted": false,
+          "reasons": [
+            "RSPAMD_SERVER_RECOGNIZED",
+            "PROVENANCE_NOT_QUALIFIED"
+          ]
+        }
+      },
+      "parserStatus": {
+        "authenticationResults": "ok",
+        "rspamd": "ok"
+      },
+      "status": "complete",
+      "reason": null,
+      "complete": true,
+      "observations": [
+        {
+          "source": "authentication-results",
+          "method": "dmarc",
+          "result": "pass",
+          "identityType": "header.from",
+          "domain": "example.org",
+          "selector": null,
+          "resultIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        },
+        {
+          "source": "rspamd",
+          "method": "dkim",
+          "result": "pass",
+          "identityType": "header.d",
+          "domain": "example.org",
+          "selector": "mail",
+          "symbol": "R_DKIM_ALLOW",
+          "symbolIndex": 0,
+          "headerIndex": 0,
+          "alignment": {
+            "status": "exact",
+            "fromDomain": "example.org",
+            "authenticatedDomain": "example.org",
+            "fromEffectiveDomain": "example.org",
+            "authenticatedEffectiveDomain": "example.org",
+            "privateSuffix": false
+          }
+        }
+      ],
+      "pslCalls": 1,
+      "resolutionHits": 3,
+      "cacheEntries": 1
+    }
+  }
+]

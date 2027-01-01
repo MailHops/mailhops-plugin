@@ -1,0 +1,72 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "FNAC.COM",
+  "status": [
+    "client transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1997-10-29T05:00:00Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-10-28T04:00:00Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-10-24T05:19:45Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "CSC Corporate Domains, Inc."
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "A1-131.AKAM.NET"
+    },
+    {
+      "ldhName": "A12-66.AKAM.NET"
+    },
+    {
+      "ldhName": "A13-67.AKAM.NET"
+    },
+    {
+      "ldhName": "A14-64.AKAM.NET"
+    },
+    {
+      "ldhName": "A24-65.AKAM.NET"
+    },
+    {
+      "ldhName": "A9-66.AKAM.NET"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://rdap.cscglobal.com/dbs/rdap-api/v1/domain/FNAC.COM"
+    }
+  ]
+}

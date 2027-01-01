@@ -1,0 +1,207 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "creditmutuel.com",
+  "status": [
+    "client transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1995-10-28T04:00:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Redacted for Privacy"
+          ],
+          [
+            "org",
+            {},
+            "text",
+            "Confédération Nationale du Crédit Mutuel"
+          ],
+          [
+            "adr",
+            {
+              "cc": "FR"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrar",
+        "sponsor"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Gandi SAS"
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "ldnsse1p.e-i.net"
+    },
+    {
+      "ldhName": "ldnsse2p.e-i.net"
+    },
+    {
+      "ldhName": "ldnsie1p.e-i.net"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://partners.gandi.net/nameservers/v1"
+    },
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://cdscheck.gandi.net/v1/domains/creditmutuel.com/cds"
+    }
+  ],
+  "redacted": [
+    {
+      "name": {
+        "description": "Registrant Name"
+      }
+    },
+    {
+      "name": {
+        "description": "Registrant City"
+      }
+    },
+    {
+      "name": {
+        "description": "Registrant Street"
+      }
+    },
+    {
+      "name": {
+        "description": "Registrant Postal Code"
+      }
+    },
+    {
+      "name": {
+        "description": "Registry Registrant ID"
+      }
+    },
+    {
+      "name": {
+        "description": "Administrative Name"
+      }
+    },
+    {
+      "name": {
+        "description": "Administrative City"
+      }
+    },
+    {
+      "name": {
+        "description": "Administrative Street"
+      }
+    },
+    {
+      "name": {
+        "description": "Administrative Postal Code"
+      }
+    },
+    {
+      "name": {
+        "description": "Registry Administrative ID"
+      }
+    },
+    {
+      "name": {
+        "description": "Technical Name"
+      }
+    },
+    {
+      "name": {
+        "description": "Technical City"
+      }
+    },
+    {
+      "name": {
+        "description": "Technical Street"
+      }
+    },
+    {
+      "name": {
+        "description": "Technical Postal Code"
+      }
+    },
+    {
+      "name": {
+        "description": "Registry Technical ID"
+      }
+    },
+    {
+      "name": {
+        "description": "Billing Name"
+      }
+    },
+    {
+      "name": {
+        "description": "Billing City"
+      }
+    },
+    {
+      "name": {
+        "description": "Billing Street"
+      }
+    },
+    {
+      "name": {
+        "description": "Billing Postal Code"
+      }
+    },
+    {
+      "name": {
+        "description": "Registry Billing ID"
+      }
+    }
+  ]
+}

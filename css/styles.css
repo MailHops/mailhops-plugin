@@ -5,3 +5,354 @@
 #mh-body.inverted {
   background-color: #121212;
 }
+
+/* RDAP sender domain information */
+
+.rdap-panel {
+    border: 1px solid #64748b;
+    border-left-width: 5px;
+    border-radius: 5px;
+    padding: 9px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rdap-panel[data-level="green"] {
+    border-left-color: #15803d;
+}
+
+.rdap-panel[data-level="yellow"] {
+    border-left-color: #ca8a04;
+}
+
+.rdap-panel[data-level="orange"] {
+    border-left-color: #ea580c;
+}
+
+.rdap-panel[data-level="red"] {
+    border-left-color: #dc2626;
+}
+
+.rdap-heading,
+#rdap-status,
+#rdap-domain {
+    font-weight: bold;
+}
+
+#rdap-reasons {
+    white-space: pre-line;
+    margin-top: 5px;
+}
+
+.rdap-note {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 7px;
+}
+
+
+/* Structured authentication results */
+
+.mh-auth-panel {
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    padding: 9px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mh-auth-heading {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.mh-auth-status {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.mh-auth-list {
+    display: block;
+}
+
+.mh-auth-row {
+    border-left: 4px solid #64748b;
+    border-radius: 3px;
+    padding: 6px 8px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.mh-auth-grey {
+    border-left-color: #64748b;
+}
+
+.mh-auth-yellow {
+    border-left-color: #ca8a04;
+}
+
+.mh-auth-red {
+    border-left-color: #dc2626;
+}
+
+.mh-auth-icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.mh-auth-method {
+    margin-right: 6px;
+}
+
+.mh-auth-result {
+    font-weight: bold;
+}
+
+.mh-auth-domain,
+.mh-auth-source,
+.mh-auth-alignment {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.mh-auth-note {
+    display: block;
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 5px;
+}
+
+#mh-body.inverted .mh-auth-panel {
+    color: #e5e7eb;
+    background-color: #1c1c1c;
+}
+
+#mh-body.inverted .mh-auth-row {
+    background-color: #262626;
+}
+
+
+/* Self-contained MailHops details popup.
+ * No external stylesheet or font required.
+ */
+
+#mh-body {
+    margin: 0;
+    padding: 0;
+    color: #202124;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color-scheme: light;
+}
+
+#mh-body.inverted {
+    color: #e5e7eb;
+    background-color: #121212;
+    color-scheme: dark;
+}
+
+#mh-body *,
+#mh-body *::before,
+#mh-body *::after {
+    box-sizing: border-box;
+}
+
+#mh-pop-segment {
+    width: 405px;
+    max-width: 100vw;
+    max-height: 405px;
+    padding: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+#mh-body.inverted #mh-pop-segment {
+    background: #121212;
+    color: #e5e7eb;
+}
+
+#mh-body .rdap-panel {
+    background: #f8fafc;
+}
+
+#mh-body.inverted .rdap-panel {
+    background: #1c1c1c;
+    color: #e5e7eb;
+}
+
+#hop-message {
+    margin: 8px 0;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+#hop-message.brown {
+    border-color: #b45309;
+    background: #fff7ed;
+    color: #92400e;
+}
+
+#mh-body.inverted #hop-message {
+    background: #262626;
+    border-color: #525252;
+}
+
+#mh-body.inverted #hop-message.brown {
+    background: #422006;
+    border-color: #b45309;
+    color: #fed7aa;
+}
+
+#hop-list {
+    margin: 0;
+}
+
+#hop-list .item {
+    padding: 9px 0;
+    border-bottom: 1px solid #d1d5db;
+}
+
+#hop-list .item:last-child {
+    border-bottom: 0;
+}
+
+#mh-body.inverted #hop-list .item {
+    border-color: #404040;
+}
+
+#hop-list .header {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+#hop-list .header img,
+#hop-list .description img {
+    max-width: 24px;
+    max-height: 18px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+#hop-list .description {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#hop-list .circular.label {
+    display: inline-block;
+    float: right;
+    min-width: 23px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    text-align: center;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#mh-body.inverted #hop-list .circular.label {
+    background: #404040;
+    color: #f3f4f6;
+}
+
+#mh-body a {
+    color: #1d4ed8;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+#mh-body.inverted a {
+    color: #93c5fd;
+}
+
+#mh-auth .label {
+    display: block;
+    margin: 5px 0;
+    padding: 6px 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #f1f5f9;
+    overflow-wrap: anywhere;
+}
+
+#mh-body.inverted #mh-auth .label {
+    background: #262626;
+    border-color: #64748b;
+}
+
+.mh-unsubscribe-warning {
+    color: #92400e;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 4px 0 9px;
+}
+
+#mh-body.inverted .mh-unsubscribe-warning {
+    color: #fcd34d;
+}
+
+#mh-body .wrapbutton {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+}
+
+#mh-body button.ui.button {
+    appearance: none;
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #e5e7eb;
+    color: #111827;
+}
+
+#mh-body button.ui.green.button {
+    background: #15803d;
+    color: #fff;
+}
+
+#mh-body button.ui.blue.button {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+#mh-body button.ui.button:not(:disabled):hover {
+    filter: brightness(0.9);
+}
+
+#mh-body button.ui.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#mh-body button:focus-visible,
+#mh-body a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#mh-body.inverted button:focus-visible,
+#mh-body.inverted a:focus-visible {
+    outline-color: #93c5fd;
+}
+
+#mh-options-button {
+    margin-left: auto;
+}

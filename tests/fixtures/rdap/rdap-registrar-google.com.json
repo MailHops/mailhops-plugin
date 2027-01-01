@@ -1,0 +1,134 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "google.com",
+  "status": [
+    "client update prohibited",
+    "client transfer prohibited",
+    "client delete prohibited",
+    "server update prohibited",
+    "server transfer prohibited",
+    "server delete prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "expiration",
+      "eventDate": "2028-09-13T07:00:00.000+00:00"
+    },
+    {
+      "eventAction": "registration",
+      "eventDate": "1997-09-15T07:00:00.000+00:00"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2024-08-02T02:17:33.000+00:00"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "REDACTED REGISTRANT"
+          ],
+          [
+            "org",
+            {
+              "type": "work"
+            },
+            "text",
+            "REDACTED FOR PRIVACY"
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "org",
+            {
+              "type": "work"
+            },
+            "text",
+            "Markmonitor Inc."
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Markmonitor Inc."
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "ns1.google.com"
+    },
+    {
+      "ldhName": "ns2.google.com"
+    },
+    {
+      "ldhName": "ns3.google.com"
+    },
+    {
+      "ldhName": "ns4.google.com"
+    }
+  ]
+}

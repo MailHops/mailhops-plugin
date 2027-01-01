@@ -1,0 +1,148 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "sunandreams.com",
+  "status": [
+    "transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2026-12-05T12:55:35Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-12-05T12:55:35Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-12-10T12:47:34Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "org"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "DYNADOT LLC"
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "org"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Dynadot Privacy Service"
+          ],
+          [
+            "org",
+            {},
+            "text",
+            "Super Privacy Service LTD c/o Dynadot"
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "ns1.desec.io"
+    },
+    {
+      "ldhName": "ns2.desec.org"
+    }
+  ],
+  "links": [],
+  "redacted": [
+    {
+      "name": {
+        "description": "Registrant Email"
+      }
+    },
+    {
+      "name": {
+        "description": "Admin Email"
+      }
+    },
+    {
+      "name": {
+        "description": "Tech Email"
+      }
+    },
+    {
+      "name": {
+        "description": "Billing Email"
+      }
+    }
+  ]
+}

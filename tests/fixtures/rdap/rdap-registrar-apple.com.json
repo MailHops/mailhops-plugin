@@ -1,0 +1,166 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "apple.com",
+  "status": [
+    "client delete prohibited",
+    "client transfer prohibited",
+    "client update prohibited",
+    "server delete prohibited",
+    "server transfer prohibited",
+    "server update prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1987-02-19T00:00:00Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-02-20T00:00:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "NOM-IQ Ltd dba Com Laude"
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            ""
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "a.ns.apple.com"
+    },
+    {
+      "ldhName": "b.ns.apple.com"
+    },
+    {
+      "ldhName": "c.ns.apple.com"
+    },
+    {
+      "ldhName": "d.ns.apple.com"
+    }
+  ],
+  "links": [],
+  "redacted": [
+    {
+      "name": {
+        "type": "Registry Domain ID"
+      }
+    },
+    {
+      "name": {
+        "type": "Registry Registrant ID"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Name"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Organization"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Email"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Phone"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Street"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant City"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Postal Code"
+      }
+    },
+    {
+      "name": {
+        "type": "Registry Tech ID"
+      }
+    },
+    {
+      "name": {
+        "type": "Tech Name"
+      }
+    },
+    {
+      "name": {
+        "type": "Tech Email"
+      }
+    },
+    {
+      "name": {
+        "type": "Tech Phone"
+      }
+    }
+  ]
+}
