@@ -1,0 +1,71 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "APPLE.COM",
+  "status": [
+    "client delete prohibited",
+    "client transfer prohibited",
+    "client update prohibited",
+    "server delete prohibited",
+    "server transfer prohibited",
+    "server update prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1987-02-19T05:00:00Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-02-20T05:00:00Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-02-09T15:41:53Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Nom-iq Ltd. dba COM LAUDE"
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "A.NS.APPLE.COM"
+    },
+    {
+      "ldhName": "B.NS.APPLE.COM"
+    },
+    {
+      "ldhName": "C.NS.APPLE.COM"
+    },
+    {
+      "ldhName": "D.NS.APPLE.COM"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://rdap.comlaude.com/rdap/domain/APPLE.COM"
+    }
+  ]
+}

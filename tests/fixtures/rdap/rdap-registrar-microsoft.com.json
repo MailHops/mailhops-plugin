@@ -1,0 +1,134 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "microsoft.com",
+  "status": [
+    "client update prohibited",
+    "client transfer prohibited",
+    "client delete prohibited",
+    "server update prohibited",
+    "server transfer prohibited",
+    "server delete prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-05-03T00:00:00.000+00:00"
+    },
+    {
+      "eventAction": "registration",
+      "eventDate": "1991-05-02T04:00:00.000+00:00"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-01-29T18:46:57.000+00:00"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Domain Administrator"
+          ],
+          [
+            "org",
+            {
+              "type": "work"
+            },
+            "text",
+            "Microsoft Corporation"
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "org",
+            {
+              "type": "work"
+            },
+            "text",
+            "Markmonitor Inc."
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Markmonitor Inc."
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "ns1-39.azure-dns.com"
+    },
+    {
+      "ldhName": "ns2-39.azure-dns.net"
+    },
+    {
+      "ldhName": "ns3-39.azure-dns.org"
+    },
+    {
+      "ldhName": "ns4-39.azure-dns.info"
+    }
+  ]
+}

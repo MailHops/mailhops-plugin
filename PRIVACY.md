@@ -32,3 +32,35 @@ messages.
 RDAP information is an additional security signal.
 It does not establish the identity of the actual
 sender or guarantee that a message is legitimate.
+
+## Authentication result analysis
+
+SPF, DKIM and DMARC results are extracted from message
+headers and analyzed locally.
+
+The authentication analysis does not independently
+verify cryptographic signatures or establish the
+provenance of Authentication-Results headers.
+
+The new authentication analysis does not introduce
+additional external requests containing message
+headers or message content.
+
+## RDAP network access
+
+RDAP requests use HTTPS and are restricted by the
+extension's endpoint validation rules.
+
+The extension relies on RDAP providers allowing
+cross-origin requests through CORS. It does not
+request blanket host access to RDAP providers.
+
+Some providers may restrict access or withhold
+registration information.
+
+Registration data is used as a security signal,
+not as proof of the identity or intentions of
+the actual message sender.
+
+The existing MailHops route API remains a separate
+feature with its own data processing requirements.

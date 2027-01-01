@@ -1,0 +1,60 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "SUNANDREAMS.COM",
+  "status": [
+    "client transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2026-12-05T12:55:35Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-12-05T12:55:35Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-12-10T12:47:34Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Dynadot Inc"
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "NS1.DESEC.IO"
+    },
+    {
+      "ldhName": "NS2.DESEC.ORG"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://rdap.dynadot.com/domain/SUNANDREAMS.COM"
+    }
+  ]
+}

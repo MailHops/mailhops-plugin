@@ -11,7 +11,7 @@ const psl = new PublicSuffixList(
     fs.readFileSync(
         path.join(
             __dirname,
-            "fixtures/rdap/public_suffix_list.dat"
+            "../data/public_suffix_list.dat"
         ),
         "utf8"
     )

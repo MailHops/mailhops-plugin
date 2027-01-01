@@ -14,7 +14,7 @@ const bootstrap = new Bootstrap(
         fs.readFileSync(
             path.join(
                 __dirname,
-                "fixtures/rdap/iana-dns.json"
+                "../data/iana-dns.json"
             ),
             "utf8"
         )

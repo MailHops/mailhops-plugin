@@ -60,6 +60,39 @@ const RDAPDisplay = (() => {
                badges.gray;
     }
 
+    function combinedBadgeFor(
+        result, combinedRisk, previousRed = false
+    ) {
+
+        if (result?.risk?.level === "red" &&
+            result.stale === false)
+            return badges.red;
+
+        if (previousRed ||
+            (result?.stale &&
+             result?.risk?.level === "red")) {
+
+            return {
+                ...badges.red,
+                text: "!~"
+            };
+        }
+
+        if (result?.risk?.level === "red" ||
+            combinedRisk?.level === "red")
+            return badges.red;
+
+        if (result?.risk?.level === "orange" ||
+            combinedRisk?.level === "orange")
+            return badges.orange;
+
+        if (result?.risk?.level === "yellow" ||
+            combinedRisk?.level === "yellow")
+            return badges.yellow;
+
+        return badgeFor(result);
+    }
+
     function isCurrent(tabId, state) {
 
         return tabs.get(tabId) === state;
@@ -67,13 +100,21 @@ const RDAPDisplay = (() => {
 
     function enqueueBadge(tabId, state, badge) {
 
+        const revision = (state.badgeRevision || 0) + 1;
+        state.badgeRevision = revision;
+
+        const isLatest = () =>
+            isCurrent(tabId, state) &&
+            state.badgeRevision === revision;
+
+
         const previous =
             writes.get(tabId) || Promise.resolve();
 
         const pending = previous.catch(() => {})
             .then(async () => {
 
-                if (!isCurrent(tabId, state))
+                if (!isLatest())
                     return;
 
                 const action = browser.messageDisplayAction;
@@ -83,13 +124,15 @@ const RDAPDisplay = (() => {
                     color: badge.color
                 });
 
-                if (!isCurrent(tabId, state))
+                if (!isLatest())
                     return;
 
                 await action.setBadgeText({
                     tabId,
                     text: badge.text
                 });
+            }).catch(() => {
+                // Badge API failure must not affect analysis.
             });
 
         writes.set(tabId, pending);
@@ -105,20 +148,157 @@ const RDAPDisplay = (() => {
         return pending;
     }
 
+    function updatePreviousRed(state, result) {
+
+        if (!result)
+            return;
+
+        if (result.risk?.level === "red") {
+            state.previousRed = true;
+            return;
+        }
+
+        if (result.status === "ok" &&
+            result.stale === false &&
+            ["green", "yellow", "orange"].includes(
+                result.risk?.level
+            )) {
+
+            state.previousRed = false;
+        }
+    }
+
+    function recomputeRisk(state) {
+
+        if (!state.combinedMode)
+            return;
+
+        if (state.authStatus !== "complete") {
+            state.combinedRisk = null;
+            return;
+        }
+
+        try {
+
+            state.combinedRisk = MailRisk.evaluate(
+                state.result,
+                state.authAnalysis
+            );
+
+        } catch {
+
+            state.combinedRisk = null;
+            state.authStatus = "error";
+        }
+    }
+
+    function badgeForState(state) {
+
+        if (!state.combinedMode)
+            return badgeFor(state.result);
+
+        const badge = combinedBadgeFor(
+            state.result,
+            state.combinedRisk,
+            state.previousRed
+        );
+
+        if (badge.text === "OK") {
+
+            if (state.authStatus === "pending")
+                return badgeFor(null);
+
+            if (state.authStatus !== "complete")
+                return badges.yellow;
+        }
+
+        return badge;
+    }
+
     async function publish(tabId, state, result) {
 
         if (!isCurrent(tabId, state))
             return false;
 
+        if (state.combinedMode)
+            updatePreviousRed(state, result);
+
         state.result = result;
+
+        recomputeRisk(state);
 
         notify(tabId, state);
 
         await enqueueBadge(
-            tabId, state, badgeFor(result)
+            tabId, state, badgeForState(state)
         );
 
         return isCurrent(tabId, state);
+    }
+
+    async function publishAuth(
+        tabId, state, analysis, status
+    ) {
+
+        if (!isCurrent(tabId, state))
+            return false;
+
+        if (!state.combinedMode ||
+            state.authStatus !== "pending")
+            return false;
+
+        state.authAnalysis = analysis;
+        state.authStatus = status;
+
+        recomputeRisk(state);
+
+        notify(tabId, state);
+
+        await enqueueBadge(
+            tabId, state, badgeForState(state)
+        );
+
+        return isCurrent(tabId, state);
+    }
+
+    async function analyzeAuth(
+        tabId, state, message, headersPromise,
+        authPromise
+    ) {
+
+        let analysis = null;
+        let status = "error";
+
+        try {
+
+            if (authPromise !== undefined) {
+
+                // Reuse the analysis owned by this generation.
+                analysis = await authPromise;
+
+            } else {
+
+                // Preserve the historical standalone interface.
+                const headers = await headersPromise;
+
+                if (!isCurrent(tabId, state))
+                    return false;
+
+                analysis = await MailAuthThunderbird.analyze(
+                    message, headers
+                );
+            }
+
+            status = "complete";
+
+        } catch {
+
+            analysis = null;
+        }
+
+        return publishAuth(
+            tabId, state, analysis, status
+        );
     }
 
     function unavailable(reason) {
@@ -132,14 +312,39 @@ const RDAPDisplay = (() => {
         };
     }
 
-    async function analyze(tabId, message) {
+    async function analyze(
+        tabId, message, headersPromise, authPromise
+    ) {
+
+        const combinedMode =
+            headersPromise !== undefined ||
+            authPromise !== undefined;
 
         const state = {
             messageId: message.id,
-            result: null
+            result: null,
+            authAnalysis: null,
+            combinedMode,
+            authStatus: "pending",
+            combinedRisk: null,
+            previousRed: false
         };
 
         tabs.set(tabId, state);
+
+        if (!combinedMode)
+            return analyzeRDAP(tabId, state, message);
+
+        await Promise.allSettled([
+            analyzeAuth(
+                tabId, state, message, headersPromise,
+                authPromise
+            ),
+            analyzeRDAP(tabId, state, message)
+        ]);
+    }
+
+    async function analyzeRDAP(tabId, state, message) {
 
         try {
 

@@ -1,0 +1,158 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "fnac.com",
+  "status": [
+    "client transfer prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1997-10-29T00:00:00Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-10-28T04:00:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "CSC Corporate Domains, Inc."
+          ],
+          [
+            "adr",
+            {
+              "cc": "US"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            ""
+          ],
+          [
+            "org",
+            {},
+            "text",
+            "FNAC DARTY Participations et Services"
+          ],
+          [
+            "adr",
+            {
+              "cc": "FR"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "a9-66.akam.net"
+    },
+    {
+      "ldhName": "a12-66.akam.net"
+    },
+    {
+      "ldhName": "a1-131.akam.net"
+    },
+    {
+      "ldhName": "a24-65.akam.net"
+    },
+    {
+      "ldhName": "a13-67.akam.net"
+    },
+    {
+      "ldhName": "a14-64.akam.net"
+    }
+  ],
+  "redacted": [
+    {
+      "name": {
+        "type": "Registry Registrant ID"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Name"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Street"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant City"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Postal Code"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Phone"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Email"
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "creditmutuel.fr",
+  "status": [
+    "server update prohibited",
+    "server transfer prohibited",
+    "server delete prohibited",
+    "server recover prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "1995-08-09T22:00:00Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-09-15T13:09:06Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-08-20T10:17:13.608138Z"
+    },
+    {
+      "eventAction": "transfer",
+      "eventDate": "2020-09-15T13:09:06Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "sponsor",
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "GANDI"
+          ],
+          [
+            "adr",
+            {
+              "cc": "FR"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Caisse Fédérale de Crédit Mutuel"
+          ],
+          [
+            "org",
+            {},
+            "text",
+            "Caisse Fédérale de Crédit Mutuel"
+          ],
+          [
+            "adr",
+            {
+              "cc": "FR"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "ldnsie1p.e-i.net"
+    },
+    {
+      "ldhName": "ldnsie2p.e-i.net"
+    },
+    {
+      "ldhName": "ldnsse1p.e-i.net"
+    },
+    {
+      "ldhName": "ldnsse2p.e-i.net"
+    }
+  ],
+  "links": []
+}

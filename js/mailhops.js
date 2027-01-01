@@ -47,8 +47,41 @@ class MailHops {
     console.log(msg);
   }
 
-  async init(tabId, id, headers) {
+  isCurrent = () => true;
+
+  // Authentication analysis owned by this message generation.
+  authPromise = undefined;
+
+  authStatus = "legacy";
+  authPresentationModel = null;
+  authError = null;
+  authListeners = new Set();
+
+  writeAction = action => Promise.resolve()
+    .then(() => {
+      if (this.isCurrent()) return action();
+    })
+    .catch(() => {});
+
+  async init(tabId, id, headers, isCurrent = () => true, writeAction, loadingAlreadyReset = false, authPromise = undefined, bypassCache = false) {
+    if (writeAction) this.writeAction = writeAction;
+    this.isCurrent = isCurrent;
+    if (!this.isCurrent()) return;
     this.tabId = tabId;
+    this.authPromise = authPromise;
+
+    this.authStatus = authPromise === undefined
+      ? "legacy"
+      : "pending";
+
+    this.authPresentationModel = null;
+    this.authError = null;
+    this.authListeners.clear();
+
+    if (authPromise !== undefined) {
+      void this.consumeAuthPromise(authPromise);
+    }
+
     try {
       var data = await browser.storage.local.get([
         'api_key',
@@ -106,20 +139,146 @@ class MailHops {
         },
         error: ''
       };
-      this.getRoute();
+      if (!this.isCurrent()) return;
+      this.getRoute(loadingAlreadyReset, bypassCache);
     } catch (e) {
       this.LOG('Error loading MailHops prefs');
+      return false;
     }
   }
 
-  async getRoute() {
-    if (this.loading) return;
+  // Return the authentication state without starting analysis.
+  getAuthSnapshot() {
 
+    return {
+      status: this.authStatus,
+      model: this.authPresentationModel,
+      error: this.authError
+    };
+  }
+
+  // Subscribe to authentication state changes for this instance.
+  subscribeAuth(listener) {
+
+    if (typeof listener !== "function") {
+      throw new TypeError("Invalid AUTH listener");
+    }
+
+    this.authListeners.add(listener);
+
+    return () => {
+      this.authListeners.delete(listener);
+    };
+  }
+
+  // A popup failure must never interrupt authentication analysis.
+  notifyAuth() {
+
+    if (!this.isCurrent()) return;
+
+    const snapshot = this.getAuthSnapshot();
+
+    for (const listener of [...this.authListeners]) {
+
+      if (!this.isCurrent()) return;
+
+      if (!this.authListeners.has(listener))
+        continue;
+
+      try {
+        listener(snapshot);
+      } catch {
+        // Isolate disconnected or failing consumers.
+      }
+    }
+  }
+
+  // Consume the shared analysis without delaying legacy routing.
+  async consumeAuthPromise(promise) {
+
+    const isCurrent = this.isCurrent;
+
+    const current = () =>
+      this.isCurrent === isCurrent &&
+      isCurrent() &&
+      this.authPromise === promise;
+
+    try {
+
+      const analysis = await promise;
+
+      if (!current()) return false;
+
+      const model = MailAuthPresentation.build(analysis);
+
+      if (!current()) return false;
+
+      this.authPresentationModel = model;
+      this.authStatus = model.status;
+      this.authError = model.status === "error"
+        ? (model.reason || "INVALID_ANALYSIS")
+        : null;
+
+      this.notifyAuth();
+
+      return true;
+
+    } catch {
+
+      if (!current()) return false;
+
+      this.authPresentationModel = null;
+      this.authStatus = "error";
+      this.authError = "AUTH_PRESENTATION_UNAVAILABLE";
+
+      this.notifyAuth();
+
+      return false;
+    }
+  }
+
+  updateAction(method, details) {
+    if (!this.isCurrent()) return;
+    void this.writeAction(() =>
+      browser.messageDisplayAction[method](details)
+    );
+  }
+
+  async getRoute(
+    loadingAlreadyReset = false,
+    bypassCache = false
+  ) {
+    if (!this.isCurrent() || this.loading) return;
+
+    try {
+      await this.getRouteInternal(
+        loadingAlreadyReset, bypassCache
+      );
+    } catch (e) {
+      this.loading = false;
+
+      if (!this.isCurrent()) return;
+
+      this.LOG('Error processing MailHops route: ' + e);
+
+      this.error();
+
+      this.isLoaded = true;
+    }
+  }
+
+  async getRouteInternal(
+    loadingAlreadyReset,
+    bypassCache = false
+  ) {
+    this.isLoaded = false;
     this.loading = true;
-    // set loading icon
-    browser.messageDisplayAction.setPopup({ popup: '', tabId: this.tabId });
-    browser.messageDisplayAction.setIcon({ path: '/images/refresh.png', tabId: this.tabId });
-    browser.messageDisplayAction.setTitle({ title: 'Loading...', tabId: this.tabId });
+    // The Bootstrap may have already queued the loading state.
+    if (!loadingAlreadyReset) {
+      this.updateAction("setPopup", { popup: '', tabId: this.tabId });
+      this.updateAction("setIcon", { path: '/images/refresh.png', tabId: this.tabId });
+      this.updateAction("setTitle", { title: 'Loading...', tabId: this.tabId });
+    }
 
     //IP regex
     var regexIp = /(1\d{0,2}|2(?:[0-4]\d{0,1}|[6789]|5[0-5]?)?|[3-9]\d?|0)\.(1\d{0,2}|2(?:[0-4]\d{0,1}|[6789]|5[0-5]?)?|[3-9]\d?|0)\.(1\d{0,2}|2(?:[0-4]\d{0,1}|[6789]|5[0-5]?)?|[3-9]\d?|0)\.(1\d{0,2}|2(?:[0-4]\d{0,1}|[6789]|5[0-5]?)?|[3-9]\d?|0)(\/(?:[012]\d?|3[012]?|[456789])){0,1}$/;
@@ -156,7 +315,18 @@ class MailHops {
       headDate = new Date();
     }
 
-    this.message.auth = this.auth(headXMailer, headUserAgent, headXMimeOLE, headAuth, headReceivedSPF, headListUnsubscribe);
+    // The shared AUTH engine replaces historical DKIM/SPF parsing.
+    // Preserve List-Unsubscribe and the standalone legacy interface.
+    const sharedAuth = this.authPromise !== undefined;
+
+    this.message.auth = this.auth(
+      headXMailer,
+      headUserAgent,
+      headXMimeOLE,
+      sharedAuth ? '' : headAuth,
+      sharedAuth ? '' : headReceivedSPF,
+      headListUnsubscribe
+    );
 
     //loop through the received headers and parse for IP addresses
     if (Boolean(headReceived)) {
@@ -239,7 +409,14 @@ class MailHops {
     if (all_ips.length) {
       // set the message hash
       this.message.hash = btoa(this.message.date + '' + all_ips.join(','));
-      const cached = await this.getCacheResponse();
+      const cached = bypassCache
+        ? false
+        : await this.getCacheResponse();
+
+      if (!this.isCurrent()) {
+        this.loading = false;
+        return;
+      }
       if (cached) {
         this.displayRoute(cached);
         this.isLoaded = true;
@@ -292,8 +469,8 @@ class MailHops {
       countryCode: '',
       icon: '/images/local.png'
     };
-    browser.messageDisplayAction.setIcon({ path: this.message.sender.icon, tabId: this.tabId });
-    browser.messageDisplayAction.setTitle({ title: this.message.sender.title, tabId: this.tabId });
+    this.updateAction("setIcon", { path: this.message.sender.icon, tabId: this.tabId });
+    this.updateAction("setTitle", { title: this.message.sender.title, tabId: this.tabId });
     this.isLoaded = true;
     this.loading = false;
   }
@@ -305,8 +482,8 @@ class MailHops {
       countryCode: '',
       icon: '/images/auth/error.png'
     };
-    browser.messageDisplayAction.setIcon({ path: this.message.sender.icon, tabId: this.tabId });
-    browser.messageDisplayAction.setTitle({ title: this.message.sender.title, tabId: this.tabId });
+    this.updateAction("setIcon", { path: this.message.sender.icon, tabId: this.tabId });
+    this.updateAction("setTitle", { title: this.message.sender.title, tabId: this.tabId });
   }
 
   extractMaybeQuotedValue(line, key) {
@@ -356,8 +533,173 @@ class MailHops {
     return ret;
   }
 
+  extractAuthState(line, key, includeSection = false) {
+    if (key !== "dkim" && key !== "spf") {
+      return [];
+    }
+
+    if (typeof line !== "string") {
+      return [];
+    }
+
+    const fws = "(?:[ \\t]|\\r\\n(?=[ \\t]))*";
+
+    const method = new RegExp(
+      "^" + key + "(?:/([0-9]+))?" +
+      fws + "=" + fws, "i"
+    );
+
+    let depth = 0;
+    let quote = "";
+    let escaped = false;
+    let sectionStart = true;
+    let result = null;
+    let sectionDataStart = 0;
+
+    const finish = (sectionEnd) => {
+      if (!result) return [];
+
+      if (!includeSection) return result;
+
+      return [
+        result[0],
+        result[1],
+        line.substring(sectionDataStart, sectionEnd)
+      ];
+    };
+
+    // Scan authentication sections in their original order.
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+
+      if (depth > 0) {
+        if (ch === "\\") {
+          escaped = true;
+        } else if (ch === "(") {
+          depth++;
+        } else if (ch === ")") {
+          depth--;
+        }
+
+        continue;
+      }
+
+      if (quote) {
+        if (ch === "\\") {
+          escaped = true;
+        } else if (ch === quote) {
+          quote = "";
+        }
+
+        continue;
+      }
+
+      if (ch === "(") {
+        depth = 1;
+        continue;
+      }
+
+      if (ch === ")") {
+        return result ? ["invalid", ""] : [];
+      }
+
+      if (ch === ";") {
+        if (result) return finish(i);
+
+        sectionStart = true;
+        continue;
+      }
+
+      if (sectionStart) {
+        if (/\s/.test(ch)) continue;
+
+        sectionStart = false;
+
+        const prefix = line.substring(i).match(method);
+
+        if (prefix) {
+          // Only the default method version is supported.
+          if (prefix[1] !== undefined &&
+              prefix[1] !== "1") {
+            return ["invalid", ""];
+          }
+
+          const value = line.substring(
+            i + prefix[0].length
+          );
+
+          const match = value.match(
+            /^(?:"([a-z0-9_-]+)"|'([a-z0-9_-]+)'|([a-z0-9_-]+))(?=$|[\s;(])/i
+          );
+
+          if (!match) {
+            return ["invalid", ""];
+          }
+
+          const state = (
+            match[1] || match[2] || match[3]
+          ).toLowerCase();
+
+          result = [
+            state,
+            value.substring(match[0].length)
+          ];
+
+          // Continue scanning the remainder of this section
+          // to detect unclosed comments or quoted strings.
+          sectionDataStart =
+            i + prefix[0].length + match[0].length;
+
+          i = sectionDataStart - 1;
+          continue;
+        }
+      }
+
+      if (ch === '"') {
+        quote = ch;
+      }
+    }
+
+    if (depth || quote || escaped) {
+      return result ? ["invalid", ""] : [];
+    }
+
+    return finish(line.length);
+  }
+
   sanitizeString(str) {
     return str.replace (/\t/g, ' ').replace (/\s+/g, ' ').replace (/</g, '&lt;').replace (/>/g, '&gt;').trim ();
+  }
+
+  authPresentation(state) {
+    switch (state) {
+      case "pass":
+        return {color:"green", icon:"pass"};
+
+      case "fail":
+      case "hardfail":
+      case "permerror":
+        return {color:"red", icon:state};
+
+      case "softfail":
+      case "temperror":
+        return {color:"yellow", icon:state};
+
+      case "policy":
+        return {color:"yellow", icon:"temperror"};
+
+      case "none":
+      case "neutral":
+        return {color:"grey", icon:state};
+
+      default:
+        return {color:"red", icon:"error"};
+    }
   }
 
   auth(header_xmailer, header_useragent, header_xmimeole, header_auth, header_spf, header_unsubscribe) {
@@ -373,146 +715,79 @@ class MailHops {
     //http://tools.ietf.org/html/rfc8601
     if (header_auth) {
       this.LOG ('Authentication-Results header found, parsing...\n');
-      var headerAuthArr = [];
+      const dkim = this.extractAuthState(
+        header_auth, "dkim", true
+      );
 
-      // The header might contain multiple lines, so iterate above them.
-      var headerAuthArr = header_auth.split('\n');
-      var dkimState = '';
-      var spfState = '';
-      var dkimReason = '';
-      var spfReason = '';
-      var dkimAux = '';
-      var spfAux = '';
-      var gotDkimState = false;
-      var gotSpfState = false;
-      for (var i = 0; i < headerAuthArr.length; ++i) {
-        var curLine = headerAuthArr[i];
-        this.LOG ('current header line: ' + curLine + '\n');
+      const spf = this.extractAuthState(
+        header_auth, "spf", true
+      );
 
-        // This is the actual fun part.
-        // The AH can very funky and naïve field splitting often leads to
-        // wrong results.
-        // We'll heave to tread carefully and parse data in a more
-        // sophisticated way, relying on arcane knowledge.
-        //
-        // It might be temping to try to merge the dkim and spf sections below,
-        // but doing so is not really possible, since the formats are
-        // different.
-        let statePos = 0;
-        let stateWork = curLine;
-        while ((!gotDkimState) &&
-               (-1 !== (statePos = stateWork.indexOf ('dkim=')))) {
-          // Fetch "dkim=" value, potentially quoted.
-          // While the RFC doesn't mention anything about quote-enclosing
-          // values, it probably doesn't hurt to support it.
-          let extract = this.extractMaybeQuotedValue (stateWork, 'dkim');
+      const gotDkimState = dkim.length > 0;
+      const gotSpfState = spf.length > 0;
 
-          if (extract.length) {
-            dkimState = extract[0];
-            stateWork = extract[1];
-            gotDkimState = true;
-            this.LOG ("extracted DKIM state: " + dkimState + "; continuing with new line: " + stateWork);
-          }
-          else {
-            // Nothing found on this line, continue.
-            this.LOG ("nothing found on current line (leftover) '" + truncatedWork + "', continuing...");
-            continue;
-          }
+      let dkimState = dkim[0] || "";
+      let spfState = spf[0] || "";
 
-          // Look ahead to find the next "dkim=" section. This will mark the
-          // end of our current chunk (if it exists).
-          let stateEnd = -1;
-          let truncatedWork = stateWork;
-          if (-1 !== (stateEnd = stateWork.indexOf ('dkim=', 5))) {
-            truncatedWork = truncatedWork.substring (0, stateEnd);
-          }
+      let dkimReason = "";
+      let spfReason = "";
 
-          // Now fetch additional data.
-          // Typically, that should be "reason=".
-          extract = this.extractMaybeQuotedValue (truncatedWork, 'reason');
+      let dkimAux = "";
+      let spfAux = "";
 
-          if (extract.length) {
-            dkimReason = extract[0];
-            truncatedWork = extract[1];
-            this.LOG ("extracted DKIM reason: " + dkimReason + "; continuing with new line: " + truncatedWork);
-          }
+      if (gotDkimState) {
+        let work = dkim[2] || "";
 
-          // Same MTA append a string such as "(1024-bit key; unprotected)",
-          // add this to the reason.
-          const key_data = new RegExp ('\\(\\d+-bit key(?:; .+?)?\\)');
-          let match = truncatedWork.match (key_data);
-          if (null !== match) {
-            if (dkimReason.length) {
-              dkimReason += ' ';
-            }
-            dkimReason += match[0];
-            truncatedWork = truncatedWork.substring (match.index);
-            truncatedWork = truncatedWork.substring (match[0].length);
-          }
+        const extract = this.extractMaybeQuotedValue(
+          work, "reason"
+        );
 
-          // Others enclose the reason in parentheses.
-          const paren_reason = new RegExp ('\\(.+?\\)');
-          match = truncatedWork.match (paren_reason);
-          if (null !== match) {
-            if (dkimReason.length) {
-              dkimReason += ' ';
-            }
-            dkimReason += match[0];
-            truncatedWork = truncatedWork.substring (match.index);
-            truncatedWork = truncatedWork.substring (match[0].length);
-          }
-
-          // Everything else should be additional data, up until the first
-          // semicolon or end of the line.
-          const aux_data = new RegExp ('(.+?)(?:;|$)');
-          match = truncatedWork.match (aux_data);
-          if (null !== match) {
-            dkimAux = match[1];
-          }
+        if (extract.length) {
+          dkimReason = extract[0];
+          work = extract[1];
         }
 
-        // Do the same for SPF data.
-        statePos = 0;
-        stateWork = curLine;
-        while ((!gotSpfState) &&
-               (-1 !== (statePos = stateWork.indexOf ('spf=')))) {
-          // Refer to the DKIM section above for more information.
-          let extract = this.extractMaybeQuotedValue (stateWork, 'spf');
+        const keyData = work.match(
+          /\(\d+-bit key(?:; .+?)?\)/
+        );
 
-          if (extract.length) {
-            spfState = extract[0];
-            stateWork = extract[1];
-            gotSpfState = true;
-          }
-          else {
-            // Nothing found on this line, continue.
-            this.LOG ("nothing found on current line (leftover) '" + stateWork + "', continuing...");
-            continue;
-          }
+        if (keyData) {
+          if (dkimReason.length) dkimReason += " ";
+          dkimReason += keyData[0];
 
-          let stateEnd = -1;
-          let truncatedWork = stateWork;
-          if (-1 !== (stateEnd = stateWork.indexOf ('spf=', 4))) {
-            truncatedWork = truncatedWork.substring (0, stateEnd);
-          }
-
-          // Now fetch additional data.
-          // Reason is usually enclosed in parentheses.
-          const paren_reason = new RegExp ('\\(.+?\\)');
-          let match = truncatedWork.match (paren_reason);
-          if (null !== match) {
-            spfReason = match[0];
-            truncatedWork = truncatedWork.substring (match.index);
-            truncatedWork = truncatedWork.substring (match[0].length);
-          }
-
-          // Everything else is additional data.
-          const aux_data = new RegExp ('(.+?)[;|$]');
-          match = truncatedWork.match (aux_data);
-          if (null !== match) {
-            spfAux = match[1];
-          }
+          work = work.substring(
+            keyData.index + keyData[0].length
+          );
         }
+
+        const parenReason = work.match(/\(.+?\)/);
+
+        if (parenReason) {
+          if (dkimReason.length) dkimReason += " ";
+          dkimReason += parenReason[0];
+
+          work = work.substring(
+            parenReason.index + parenReason[0].length
+          );
+        }
+
+        dkimAux = work;
+      }
+
+      if (gotSpfState) {
+        let work = spf[2] || "";
+
+        const parenReason = work.match(/\(.+?\)/);
+
+        if (parenReason) {
+          spfReason = parenReason[0];
+
+          work = work.substring(
+            parenReason.index + parenReason[0].length
+          );
+        }
+
+        spfAux = work;
       }
       if (gotDkimState) {
         // Just sanitize our data.
@@ -530,16 +805,11 @@ class MailHops {
         copy += '\n<br />\n<br />' + MailHopsUtils.dkim(dkimState).trim();
 
         this.LOG ("DKIM state and data: " + copy);
-        color = 'green';
-        if(dkimState.toLowerCase().indexOf('soft') != -1 || dkimState.toLowerCase().indexOf('temperror') != -1){
-          color = 'yellow';
-        } else if(dkimState.toLowerCase().indexOf('fail') != -1 || dkimState.toLowerCase().indexOf('error') != -1){
-          color = 'red';
-        }
+        const presentation = this.authPresentation(dkimState);
         auth.push({
           type: 'DKIM',
-          color: color,
-          icon: '/images/auth/' + dkimState.toLowerCase () + '.png',
+          color: presentation.color,
+          icon: '/images/auth/' + presentation.icon + '.png',
           copy: copy
         });
       }
@@ -557,17 +827,12 @@ class MailHops {
         }
         copy += '\n<br />\n<br />' + MailHopsUtils.spf(spfState).trim();
 
-        color = 'green';
-        if(spfState.toLowerCase().indexOf('soft') != -1 || spfState.toLowerCase().indexOf('temperror') != -1){
-          color = 'yellow';
-        } else if(spfState.toLowerCase().indexOf('fail') != -1 || spfState.toLowerCase().indexOf('error') != -1){
-          color = 'red';
-        }
+        const presentation = this.authPresentation(spfState);
         this.LOG ("SPF state and data: " + copy);
         auth.push({
           type: 'SPF',
-          color: color,
-          icon: '/images/auth/' + spfState.toLowerCase () + '.png',
+          color: presentation.color,
+          icon: '/images/auth/' + presentation.icon + '.png',
           copy: copy
         });
       }
@@ -604,28 +869,71 @@ class MailHops {
     //call mailhops api for lookup
     var xmlhttp = new XMLHttpRequest();
     xmlhttp.open("GET", MailHopsUtils.getAPIUrl() + '/lookup/' + lookupURL, true);
-    xmlhttp.onreadystatechange = function () {
-      if (xmlhttp.readyState === 4) {
-        try {
-          let data = JSON.parse(xmlhttp.responseText);
-          if (xmlhttp.status === 200) {
-            mailHop.cacheResponse(data.response);
-            mailHop.displayRoute(data.response);
-            //tag the result
-            mailHop.tagResults(data, data.response.route);
-          } else if (data.error) {
-            mailHop.LOG(JSON.stringify(data.error));
-            //display the error
-            mailHop.error(xmlhttp.status, data);
-          }
-        } catch (e) {
-          mailHop.LOG(e);
-          mailHop.error();
-        }
+
+    // Bound the legacy geographic request duration.
+    xmlhttp.timeout = 10000;
+
+    // Several terminal XHR events may describe the same failure.
+    let completed = false;
+
+    const finish = (processResponse) => {
+      if (completed) return;
+
+      completed = true;
+
+      if (!mailHop.isCurrent()) {
+        mailHop.loading = false;
+        return;
       }
-      mailHop.isLoaded = true;
-      mailHop.loading = false;
+
+      try {
+        processResponse();
+      } catch (e) {
+        mailHop.LOG(e);
+        mailHop.error();
+      } finally {
+        mailHop.isLoaded = true;
+        mailHop.loading = false;
+      }
     };
+
+    const networkFailure = () => {
+      finish(() => {
+        mailHop.error();
+      });
+    };
+
+    xmlhttp.onreadystatechange = function () {
+      if (xmlhttp.readyState !== 4) return;
+
+      finish(() => {
+        if (xmlhttp.status === 0) {
+          mailHop.error();
+          return;
+        }
+
+        let data = JSON.parse(xmlhttp.responseText);
+
+        if (xmlhttp.status === 200) {
+          mailHop.cacheResponse(data.response);
+          mailHop.displayRoute(data.response);
+          //tag the result
+          mailHop.tagResults(data, data.response.route);
+        } else {
+          if (data && data.error) {
+            mailHop.LOG(JSON.stringify(data.error));
+          }
+
+          // Every non-success HTTP response must display an error.
+          mailHop.error(xmlhttp.status, data);
+        }
+      });
+    };
+
+    xmlhttp.ontimeout = networkFailure;
+    xmlhttp.onerror = networkFailure;
+    xmlhttp.onabort = networkFailure;
+
     xmlhttp.send(null);
   }
 
@@ -634,59 +942,129 @@ class MailHops {
     this.message.sender = MailHopsUtils.getSender(response.route);
 
     if (this.message.sender) {
-      browser.messageDisplayAction.setIcon({ path: this.message.sender.icon, tabId: this.tabId });
-      browser.messageDisplayAction.setTitle({ title: this.message.sender.title, tabId: this.tabId });
+      this.updateAction("setIcon", { path: this.message.sender.icon, tabId: this.tabId });
+      this.updateAction("setTitle", { title: this.message.sender.title, tabId: this.tabId });
     } else {
-      browser.messageDisplayAction.setIcon({ path: '/images/local.png', tabId: this.tabId });
-      browser.messageDisplayAction.setTitle({ title: 'Local', tabId: this.tabId });
+      this.updateAction("setIcon", { path: '/images/local.png', tabId: this.tabId });
+      this.updateAction("setTitle", { title: 'Local', tabId: this.tabId });
     }
   }
 
   // keep a daily cache
   async cacheResponse(response) {
-    let data = await browser.storage.local.get('messages');
-    let cached_date = new Date();
-    let messages = {
-      cached: cached_date.getUTCFullYear() + '-' + cached_date.getUTCMonth() + '-' + cached_date.getUTCDate(),
-      list: []
-    };
-    if (data.messages && data.messages.list && data.messages.cached === messages.cached) {
-      messages.list = data.messages.list;
+
+    const hash = this.message.hash;
+    const messageId = this.message.id;
+    const generation = this.isCurrent;
+
+    const current = () =>
+      this.isCurrent === generation &&
+      generation() &&
+      this.message.id === messageId &&
+      this.message.hash === hash;
+
+    try {
+
+      const stored = await MailHopsLegacyCache
+        .shared()
+        .put(hash,response,current);
+
+      if (stored && current()) {
+
+        this.LOG('Cached Message ' + messageId +
+          ' hash ' + hash);
+      }
+
+    } catch (e) {
+
+      this.LOG('Error writing MailHops cache: ' + e);
     }
-    messages.list[this.message.hash] = response;
-    await browser.storage.local.set({ messages: messages });
-    this.LOG('Cached Message ' + this.message.id + ' hash ' + this.message.hash);
   }
 
-  // get cached message
+  // Read through the shared daily cache.
   async getCacheResponse() {
-    let data = await browser.storage.local.get('messages');
-    if (data.messages && data.messages.list[this.message.hash]) {
-      this.LOG('Found Cached Message ' + this.message.hash);
-      return data.messages.list[this.message.hash];
+
+    const hash = this.message.hash;
+    const messageId = this.message.id;
+    const generation = this.isCurrent;
+
+    const current = () =>
+      this.isCurrent === generation &&
+      generation() &&
+      this.message.id === messageId &&
+      this.message.hash === hash;
+
+    try {
+
+      const cached = await MailHopsLegacyCache
+        .shared()
+        .get(hash,current);
+
+      if (!current() || !cached)
+        return false;
+
+      this.LOG('Found Cached Message ' + hash);
+
+      return cached;
+
+    } catch (e) {
+
+      this.LOG('Error reading MailHops cache: ' + e);
+
+      return false;
     }
-    return false;
   };
+
+  async markAsJunk() {
+    if (!this.isCurrent()) return;
+
+    try {
+      await messenger.messages.update(
+        this.message.id, { 'junk': true }
+      );
+    } catch (e) {
+      this.LOG("Error marking message as junk: " + e);
+    }
+  }
 
   tagResults(results, route) {
     if (!results) {
       return false;
     }
 
-    //Add junk tag on messages taking too long to travel  
+    if (!this.isCurrent()) return;
+
+    let shouldMarkAsJunk = false;
+
     try {
-      if (Boolean(this.options.travel_time_junk) && this.message.time != null && this.message.time > 10000) {
-        messenger.messages.update(this.message.id, { 'junk': true });
+      if (Boolean(this.options.travel_time_junk) &&
+          this.message.time != null &&
+          this.message.time > 10000) {
+
+        shouldMarkAsJunk = true;
+
         this.LOG("Junk: Travel time match for " + this.message.time);
       }
-      if (this.options.country_filter.length && this.message.sender && this.message.sender.countryCode) {
-        if (this.options.country_filter.indexOf(this.message.sender.countryCode.toUpperCase()) != -1) {
-          messenger.messages.update(this.message.id, { 'junk': true });
+
+      if (this.options.country_filter.length &&
+          this.message.sender &&
+          this.message.sender.countryCode) {
+
+        if (this.options.country_filter.indexOf(
+          this.message.sender.countryCode.toUpperCase()
+        ) != -1) {
+
+          shouldMarkAsJunk = true;
+
           this.LOG("Junk: Country code match for " + this.message.sender.countryCode);
         }
       }
     } catch (e) {
       this.LOG("Error tagResults: " + e);
+    }
+
+    if (shouldMarkAsJunk) {
+      void this.markAsJunk();
     }
   }
 }

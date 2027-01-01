@@ -18,12 +18,12 @@ let failed = 0;
 const service = new Service({
 
     pslText: fs.readFileSync(
-        path.join(DIR, "public_suffix_list.dat"),
+        path.join(__dirname, "../data/public_suffix_list.dat"),
         "utf8"
     ),
 
     ianaData: JSON.parse(fs.readFileSync(
-        path.join(DIR, "iana-dns.json"),
+        path.join(__dirname, "../data/iana-dns.json"),
         "utf8"
     )),
 

@@ -4,7 +4,6 @@
 <head>
     <meta charset="utf-8" />
     <title>MailHops</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.8.8/semantic.min.css" />    
     <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body id="mh-body">
@@ -25,6 +24,7 @@
                 the sender or the message.
             </div>
         </div>
+        <div id="mh-auth-structured"></div>
         <div id="hop-message" class="ui message" style="width: 100%;">
             <div id="hop-message-header" class="header" style="text-align: center;"></div>
         </div>
@@ -37,6 +37,10 @@
         </div>
     </div>
     <script src="/js/utils.js"></script>
+    <script src="/js/mailhops-safe-dom.js"></script>
+    <script src="/js/mail-auth-render.js"></script>
+    <script src="/js/mailhops-safe-url.js"></script>
+    <script src="/js/mailhops-route-render.js"></script>
     <script src="/js/mailhops_details.js" defer="true"></script>
 </body>
 </html>

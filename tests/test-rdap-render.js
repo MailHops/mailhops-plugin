@@ -34,6 +34,23 @@ const document = {
 
 const context = vm.createContext({ document });
 
+vm.runInContext(
+    fs.readFileSync(
+        "js/mailhops-safe-dom.js", "utf8"
+    ),
+    context,
+    { filename: "js/mailhops-safe-dom.js" }
+);
+
+assert.equal(
+    vm.runInContext(
+        "typeof MailHopsSafeDOM.safeText",
+        context
+    ),
+    "function"
+);
+
+
 const source = fs.readFileSync(
     "js/mailhops_details.js", "utf8"
 );
@@ -285,6 +302,40 @@ test("Pending message clears previous owner", () => {
 
     assert.equal(text("rdap-owner"), "");
     assert.equal(text("rdap-created"), "");
+});
+
+
+test("Control and bidi characters neutralized", () => {
+
+    const r = result();
+
+    r.info.owner.name =
+        "Example\u0000\u202e\u001bOrganization";
+
+    render(r);
+
+    assert.equal(
+        text("rdap-owner"),
+        "Owner: Example\ufffd\ufffd\ufffdOrganization"
+    );
+});
+
+test("Displayed owner length bounded", () => {
+
+    const r = result();
+
+    r.info.owner.name = "X".repeat(10000);
+
+    render(r);
+
+    const displayed = text("rdap-owner");
+
+    assert.equal(displayed.length, 1024);
+
+    assert.equal(
+        displayed,
+        "Owner: " + "X".repeat(1017)
+    );
 });
 
 console.log("\n=== RESULT ===");

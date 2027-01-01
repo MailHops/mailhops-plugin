@@ -1,0 +1,142 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "namivu.app",
+  "status": [
+    "client transfer prohibited",
+    "client update prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2026-12-23T19:42:47Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-12-23T19:48:06Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            ""
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "individual"
+          ],
+          [
+            "adr",
+            {
+              "cc": "KN"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "TUCOWS.COM, CO."
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "individual"
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "razvan.ns.cloudflare.com"
+    },
+    {
+      "ldhName": "sandra.ns.cloudflare.com"
+    }
+  ],
+  "redacted": [
+    {
+      "name": {
+        "type": "Registry Domain ID"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Name"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Organization"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Phone"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Email"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant Street"
+      }
+    },
+    {
+      "name": {
+        "type": "Registrant City"
+      }
+    },
+    {
+      "name": {
+        "type": "Registry Registrant ID"
+      }
+    }
+  ]
+}

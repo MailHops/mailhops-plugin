@@ -26,8 +26,14 @@ dkim: function(result){
       case 'permerror':
       		return 'The message could not be verified due to some error that is unrecoverable, such as a required header field being absent.  A later attempt is unlikely to produce a final result.';
 
+        case 'softfail':
+            return 'Softfail is not a standard DKIM result.';
+
+        case 'invalid':
+            return 'The reported DKIM result is malformed.';
+
         default:
-        	return '';
+            return 'Unrecognized DKIM authentication result.';
       }
 },
 
@@ -47,6 +53,7 @@ switch(result){
    case 'policy':
    		return 'The client is authorized to inject or relay mail on behalf of the sender\'s DNS domain according to the authentication method\'s algorithm, but local policy dictates that the result is unacceptable.'
 
+   case 'fail':
    case 'hardfail':
    		return 'This client is explicitly not authorized to inject or relay mail using the sender\'s DNS domain.';
 
@@ -59,8 +66,11 @@ switch(result){
    case 'permerror':
    		return 'The message could not be verified due to some error that is unrecoverable, such as a required header field being absent or a syntax error in a retrieved DNS TXT record.  A later attempt is unlikely to produce a final result.';
 
-    default:
-     	return '';
+    case 'invalid':
+            return 'The reported SPF result is malformed.';
+
+        default:
+            return 'Unrecognized SPF authentication result.';
    }
 },
 

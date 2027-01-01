@@ -205,13 +205,13 @@ async function main() {
         clock: () => now,
 
         pslText: fs.readFileSync(
-            path.join(root, "public_suffix_list.dat"),
+            path.join(__dirname, "../data/public_suffix_list.dat"),
             "utf8"
         ),
 
         ianaData: JSON.parse(
             fs.readFileSync(
-                path.join(root, "iana-dns.json"),
+                path.join(__dirname, "../data/iana-dns.json"),
                 "utf8"
             )
         ),

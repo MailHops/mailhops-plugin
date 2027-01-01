@@ -1,0 +1,62 @@
+{
+  "objectClassName": "domain",
+  "ldhName": "namivu.app",
+  "status": [
+    "add period",
+    "client transfer prohibited",
+    "client update prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2026-12-23T19:42:47.316Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-12-23T19:42:47.316Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-12-23T19:45:29.233Z"
+    }
+  ],
+  "entities": [
+    {
+      "roles": [
+        "registrar"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Tucows Domains Inc"
+          ]
+        ]
+      ]
+    }
+  ],
+  "nameservers": [
+    {
+      "ldhName": "razvan.ns.cloudflare.com"
+    },
+    {
+      "ldhName": "sandra.ns.cloudflare.com"
+    }
+  ],
+  "links": [
+    {
+      "rel": "related",
+      "type": "application/rdap+json",
+      "href": "https://opensrs.rdap.tucows.com/domain/namivu.app"
+    }
+  ]
+}
